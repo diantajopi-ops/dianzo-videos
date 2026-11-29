@@ -30,3 +30,14 @@
 - Status: IG terjadwal ✅, YouTube terjadwal ✅, TikTok — (dihentikan: keputusan Dianta 28 Nov, channel @emangiya_dianzo dihapus dari Buffer; mulai sekarang hanya IG, YouTube, FB), FB ❌ (Chrome tidak terjangkau)
 - Sisa stok video: 1 (emang-iya-beri.mp4)
 - Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui. Pesan dikirim ke Dianta soal Chrome (TikTok sudah dikonfirmasi dihentikan).
+
+## 2026-11-29 — emang-iya-beri.mp4
+- Mitos: Emang iya pisang itu buah beri, tapi stroberi bukan? (fakta botani: beri = 1 bunga 1 bakal buah, 3 lapisan dinding buah, biji di dalam daging buah → pisang memenuhi; stroberi = buah semu majemuk, bagian merahnya dasar bunga yang membesar)
+- Cover: 6,5 dtk (THUMB_MS 6500, judul "EMANG IYA?!" + karakter + pisang/stroberi) — diterima Buffer; FB cover dipilih ±6,4 dtk (thumbnail kecil menampilkan adegan BERI/BUKAN, judul tidak terlihat jelas di pratinjau kecil)
+- Produk: IKIE Gantungan Pisang (Banana Hanger) — Rp52.701 (1RB+ terjual, komisi 11,5%) — https://s.shopee.co.id/9AQZ1PGcKn
+- Lagu FB: "Happy Days" – Giulio Cercato (pencarian "viral"; daftar Musik awal spinner), volume musik 15%, video 100%
+- Versi file FB: 1080p 2-pass, 9,6 MB (1178 kbps) — upload sukses, tanpa cadangan
+- Jam tayang: IG 19:00 WIB (custom, uji jam), YouTube 12:25 WIB (queue), FB langsung ±09:05 WIB
+- Status: IG terjadwal ✅, YouTube terjadwal ✅, FB terposting publik ✅ (muncul di tab Reels, masih diproses)
+- Sisa stok video: 1 (film.mp4)
+- Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui.
