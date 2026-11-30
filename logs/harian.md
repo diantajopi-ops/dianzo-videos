@@ -41,3 +41,14 @@
 - Status: IG terjadwal ✅, YouTube terjadwal ✅, FB terposting publik ✅ (muncul di tab Reels, masih diproses)
 - Sisa stok video: 1 (film.mp4)
 - Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui.
+
+## 2026-11-30 — film.mp4 (di repo: videos/emang-iya-madu.mp4)
+- Mitos: Emang iya madu murni nggak bisa basi, bahkan disimpan ribuan tahun? (fakta: guci madu makam Mesir 3000+ tahun masih aman dimakan; rahasia: kadar air rendah, asam pH 3–4, hidrogen peroksida alami → bakteri tak bisa hidup; mengkristal ≠ rusak)
+- Cover: 5,5 dtk (THUMB_MS 5500, judul "EMANG IYA?!" + lebah) — diterima Buffer
+- Produk: DILEWATI — Chrome Dianta tidak terjangkau (ekstensi Claude in Chrome tidak terhubung, dicoba 2x)
+- Lagu FB: — (FB tidak diposting)
+- Versi file FB: 1080p 2-pass 9,5 MB (2107 kbps) sudah dibuat, belum diupload
+- Jam tayang: IG 19:00 WIB (custom, uji jam), YouTube 11:25 WIB (queue)
+- Status: IG terjadwal ✅, YouTube terjadwal ✅, FB ❌ (Chrome tidak terjangkau)
+- Sisa stok video: 0 — pesan stok habis + Chrome dikirim ke Dianta hari ini
+- Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui. Chrome tidak terjangkau → produk & FB dilewati.
