@@ -52,3 +52,8 @@
 - Status: IG terjadwal ✅, YouTube terjadwal ✅, FB ❌ (Chrome tidak terjangkau)
 - Sisa stok video: 0 — pesan stok habis + Chrome dikirim ke Dianta hari ini
 - Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui. Chrome tidak terjangkau → produk & FB dilewati.
+
+## 2026-12-01 — (tidak ada posting)
+- Stok video habis: semua .mp4 di D:\HASIL VIDEO DIANZO sudah ada di posted.txt → tidak ada posting IG/YouTube/FB, produk dilewati.
+- Pesan stok habis sudah dikirim kemarin (30 Nov) → hari ini tidak dikirim ulang.
+- Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui.
