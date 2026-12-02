@@ -57,3 +57,14 @@
 - Stok video habis: semua .mp4 di D:\HASIL VIDEO DIANZO sudah ada di posted.txt → tidak ada posting IG/YouTube/FB, produk dilewati.
 - Pesan stok habis sudah dikirim kemarin (30 Nov) → hari ini tidak dikirim ulang.
 - Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui.
+
+## 2026-12-02 — emang-iya-game-vs-scroll.mp4
+- Mitos: Emang iya main game berjam-jam lebih merusak otak dibanding scrolling medsos? (fakta di video: sama-sama picu dopamin, tapi main game melatih strategi/koordinasi/pecahkan masalah; doomscrolling = dopamin instan tanpa usaha, otak capek & fokus pendek; *asal tidak berlebihan)
+- Cover: 5,0 dtk (THUMB_MS 5000, judul "EMANG IYA?!" + karakter) — diterima Buffer; FB cover ±5,3 dtk (thumbnail kecil menampilkan "EMANG IYA?!")
+- Produk: DILEWATI — Shopee Affiliate minta login (redirect ke shopee.co.id/buyer/login); pesan dikirim ke Dianta
+- Lagu FB: "Knockout" – Adam Griffith (pencarian "viral"; daftar Musik awal spinner), volume musik 20%, video 100%
+- Versi file FB: 1080p 2-pass, 9,6 MB (1205 kbps) — upload sukses, tanpa cadangan
+- Jam tayang: IG 19:00 WIB (custom, hari terakhir uji jam), YouTube 11:25 WIB (queue), FB langsung ±09:00 WIB
+- Status: IG terjadwal ✅, YouTube terjadwal ✅, FB terposting publik ✅ (muncul di tab Reels)
+- Sisa stok video: 0 — semua .mp4 di folder sudah diposting
+- Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui. Shopee Affiliate logout → produk dilewati. Stok habis lagi.
