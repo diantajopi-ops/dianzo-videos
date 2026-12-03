@@ -68,3 +68,8 @@
 - Status: IG terjadwal ✅, YouTube terjadwal ✅, FB terposting publik ✅ (muncul di tab Reels)
 - Sisa stok video: 0 — semua .mp4 di folder sudah diposting
 - Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui. Shopee Affiliate logout → produk dilewati. Stok habis lagi.
+
+## 2026-12-03 — (tidak ada posting)
+- Stok video habis: semua .mp4 di D:\HASIL VIDEO DIANZO sudah ada di posted.txt → tidak ada posting IG/YouTube/FB, produk dilewati.
+- Pesan stok habis dikirim ke Dianta hari ini (+ pengingat login ulang Shopee Affiliate).
+- Masalah: folder D:\HASIL VIDEO DIANZO belum terhubung di awal run → diminta akses ulang & disetujui.
