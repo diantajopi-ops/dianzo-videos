@@ -1,6 +1,6 @@
 ---
 name: suara-gratis
-description: Bikin audio video 9:16 (Remotion/Claude) terdengar profesional pakai alat GRATIS — SFX sintetis bebas hak cipta (whoosh, pop, click, ding, impact, riser, swipe), bersihkan VO (denoise, EQ, kompresor), mix VO + musik dengan ducking otomatis, dan normalisasi -14 LUFS untuk IG/TikTok. Pakai saat Dianta minta suara/audio lebih bagus, SFX gratis, musik latar, atau "suaranya pelan/pecah/berisik".
+description: Bikin audio video 9:16 (Remotion/Claude) terdengar profesional pakai alat GRATIS — SFX & musik dari folder suara/ milik Dianta (cadangan: SFX sintetis (whoosh, pop, click, ding, impact, riser, swipe)), bersihkan VO (denoise, EQ, kompresor), mix VO + musik dengan ducking otomatis, dan normalisasi -14 LUFS untuk IG/TikTok. Pakai saat Dianta minta suara/audio lebih bagus, SFX gratis, musik latar, atau "suaranya pelan/pecah/berisik".
 ---
 
 # Suara Gratis untuk Video Claude/Remotion
@@ -8,11 +8,25 @@ description: Bikin audio video 9:16 (Remotion/Claude) terdengar profesional paka
 Cuma butuh `ffmpeg` (sudah ada di Remotion/sistem). Tanpa akun, tanpa API key, tanpa internet.
 Pasangan skill: `vo-gratis` (bikin VO) → skill ini (rapikan & mix) → render.
 
-## 1. SFX gratis (dibangkitkan dari rumus, aman hak cipta)
+## 1. SFX — utamakan folder `suara/` milik Dianta
+Dianta tidak suka SFX sintetis (terdengar kaku/"AI slop"). **Selalu pakai file dari folder `suara/` dulu.**
+Cari folder ini di: `./suara` (root proyek, mis. repo `dianzo-videos/suara/`), `$SUARA_DIR`, lalu `suara/` di folder skill.
+Nama file: `<jenis>-<keterangan>.mp3`. Contoh: `pop-lucu.mp3`, `whoosh-cepat.mp3`, `musik-santai-ceria.mp3`.
 ```
-python scripts/suara.py sfx -o public/sfx            # semua: whoosh pop click ding impact riser swipe
-python scripts/suara.py sfx whoosh pop -o public/sfx # pilih sebagian
+python scripts/suara.py daftar                       # lihat jenis & varian yang ada
+python scripts/suara.py sfx -o public/sfx            # salin semua varian ke .wav 48k
+python scripts/suara.py sfx whoosh pop -o public/sfx # jenis tertentu -> whoosh-cepat.wav, pop-lucu.wav, ...
 ```
+- Pilih varian dari **keterangan** di nama file yang paling cocok dengan momen/mood video.
+- Jenis yang tidak ada di `suara/` jatuh ke SFX sintetis (skrip memberi peringatan). Kalau itu SFX penting, bilang ke Dianta jenis apa yang perlu ditambah, jangan diam-diam pakai sintetis.
+- Musik latar: pilih `musik-<mood>` yang paling cocok, langsung jadi argumen `master`.
+
+Biar tidak kaku:
+- Bergantian varian (pop-lucu, pop-kecil, pop-lucu...) — jangan file yang sama berulang-ulang.
+- Volume tidak seragam: aksen penting 0.6, pendukung 0.3–0.4.
+- Whoosh mulai 2–3 frame **sebelum** gerakan; pop/click pas di frame muncul; riser berakhir tepat di reveal.
+- Sisakan jeda tanpa SFX; tidak semua animasi perlu suara.
+
 Kapan dipakai:
 | SFX | Momen |
 |---|---|

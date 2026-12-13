@@ -25,14 +25,45 @@ def ff(*args):
     return r.stderr
 
 
-def sfx(names, outdir):
+AUDIO = (".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac")
+# Folder suara milik Dianta: ./suara di proyek, lalu suara/ di folder skill. Nama file: <jenis>-<keterangan>.mp3
+LIB = [os.environ.get("SUARA_DIR", "suara"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "suara")]
+
+
+def pustaka(libs=LIB):
+    """{jenis: [path, ...]} dari semua file audio di folder suara."""
+    out = {}
+    for d in libs:
+        if os.path.isdir(d):
+            for f in sorted(os.listdir(d)):
+                if f.lower().endswith(AUDIO):
+                    out.setdefault(f.lower().split("-")[0].split(".")[0], []).append(os.path.join(d, f))
+    return out
+
+
+def sfx(names, outdir, libs=LIB):
     os.makedirs(outdir, exist_ok=True)
-    for n in names or SFX:
-        if n not in SFX:
-            sys.exit(f"SFX '{n}' tidak ada. Pilihan: {', '.join(SFX)}")
-        out = os.path.join(outdir, f"{n}.wav")
-        ff("-f", "lavfi", "-i", SFX[n], "-ar", "48000", "-ac", "2", out)
-        print(out)
+    lib = pustaka(libs)
+    for n in names or sorted(set(SFX) | {j for j in lib if j != "musik"}):
+        if n in lib:  # suara asli Dianta menang; semua variannya disalin biar tidak monoton
+            for f in lib[n]:
+                out = os.path.join(outdir, os.path.splitext(os.path.basename(f))[0] + ".wav")
+                ff("-i", f, "-vn", "-ar", "48000", "-ac", "2", out)
+                print(out)
+        elif n in SFX:
+            out = os.path.join(outdir, f"{n}.wav")
+            ff("-f", "lavfi", "-i", SFX[n], "-ar", "48000", "-ac", "2", out)
+            print(out, "(sintetis — tambahkan file " + n + "-*.mp3 ke folder suara/ biar lebih natural)")
+        else:
+            sys.exit(f"SFX '{n}' tidak ada. Pilihan: {', '.join(sorted(set(SFX) | set(lib)))}")
+
+
+def daftar(libs=LIB):
+    lib = pustaka(libs)
+    if not lib:
+        print("Folder suara/ kosong atau tidak ada. Yang tersedia: SFX sintetis", ", ".join(SFX))
+    for j, fs in sorted(lib.items()):
+        print(f"{j}: " + ", ".join(os.path.basename(f) for f in fs))
 
 
 def bersihkan(inp, out):
@@ -72,13 +103,20 @@ def selftest():
         out = os.path.join(d, "mix.wav")
         master(os.path.join(d, "vo_bersih.wav"), os.path.join(d, "ding.wav"), out)
         assert abs(cek(out) + 14) < 1.5, "loudness hasil master meleset"
+        lib = os.path.join(d, "suara"); os.makedirs(lib)
+        for f in ("pop-lucu.mp3", "pop-kecil.wav", "musik-santai.mp3"):
+            ff("-f", "lavfi", "-i", "sine=d=0.2", os.path.join(lib, f))
+        assert set(pustaka([lib])) == {"pop", "musik"}
+        o = os.path.join(d, "o"); sfx(["pop", "ding"], o, [lib])
+        assert sorted(os.listdir(o)) == ["ding.wav", "pop-kecil.wav", "pop-lucu.wav"], os.listdir(o)
     print("selftest OK")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     s = p.add_subparsers(dest="cmd", required=True)
-    a = s.add_parser("sfx", help="bikin SFX .wav"); a.add_argument("nama", nargs="*"); a.add_argument("-o", default="public/sfx")
+    a = s.add_parser("sfx", help="SFX .wav: dari folder suara/, cadangan sintetis"); a.add_argument("nama", nargs="*"); a.add_argument("-o", default="public/sfx")
+    s.add_parser("daftar", help="lihat isi folder suara/")
     a = s.add_parser("bersihkan", help="denoise + EQ + kompres VO"); a.add_argument("input"); a.add_argument("-o", required=True)
     a = s.add_parser("master", help="mix VO + musik (ducking) + -14 LUFS")
     a.add_argument("vo"); a.add_argument("musik"); a.add_argument("-o", required=True)
@@ -88,6 +126,7 @@ if __name__ == "__main__":
     s.add_parser("selftest")
     x = p.parse_args()
     if x.cmd == "sfx": sfx(x.nama, x.o)
+    elif x.cmd == "daftar": daftar()
     elif x.cmd == "bersihkan": bersihkan(x.input, x.o)
     elif x.cmd == "master": master(x.vo, x.musik, x.o, x.musik_db, x.lufs, x.video)
     elif x.cmd == "cek": [cek(f) for f in x.input]
