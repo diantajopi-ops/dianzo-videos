@@ -1,0 +1,8 @@
+{
+  "name": "scene-3d-realistis",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}
